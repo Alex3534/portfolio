@@ -121,6 +121,12 @@ aside ul li {
     list-style: none; /* enlève les puces */
 }
 
+.stars{
+    display: flex; /* éléments en ligne */
+    justify-content: space-between; /* espace entre éléments */
+    align-items: center; /* aligne verticalement */
+}
+
 .paragraphe{
     text-align: start; /* aligne le texte à gauche */
     color: var(--color-light); /* appelle de la varible --color-light */
