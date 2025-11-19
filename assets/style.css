@@ -1,135 +1,200 @@
 /* —— Couleurs principales —— */
 :root {
-    --color-main: #1aa6b7;
-    --color-light: #e8f6f7;
-    --color-dark: #444;
-    --color-text: #333;
-    --radius: 6px;
-    --max-width: 1100px;
-    --font-body: "Arial", sans-serif;
+    --color-main: #17abb3; /* couleur principale turquoise */
+    --color-light: #e3e3e3; /* gris clair */
+    --color-dark: #333333; /* gris foncé */
+    --color-text: #333333; /* couleur du texte */
+    --radius: 6px; /* arrondi des éléments */
+    --max-width: 1160px; /* largeur maximum du site */
+    --font-body: "lato"; /* police principale */
+}
+
+@font-face {
+    font-family: "lato"; /* nom interne de la police */
+    src: url('./../Lato/Lato-Regular.ttf'); /* chemin de la police */
+    font-weight: 400; /* poids normal */
+    font-style: normal; /* style normal */
 }
 
 /* —— Reset —— */
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: var(--font-body);
+    margin: 0; /* supprime les marges */
+    padding: 0; /* supprime les espacements internes */
+    box-sizing: border-box; /* inclut border et padding dans la taille */
+    font-family: var(--font-body); /* applique la police globale */
+}
+
+.container-p {
+    max-width: var(--max-width); /* limite la largeur */
+    margin: auto; /* centre horizontalement */
 }
 
 /* —— HEADER —— */
 header {
-    background: var(--color-main);
-    color: white;
-    text-align: center;
-    padding: 40px 20px;
+    background: var(--color-main); /* appelle de la varible --color-main */
+    color: white; /* texte blanc */
+    text-align: center; /* centre le texte */
+    padding: 40px 20px; /* espace interne */
+    max-width: var(--max-width); /* appelle de la varible --max-width */
+    display: flex; /* affiche les enfants en ligne */
+    justify-content: space-around; /* espace égal autour des blocs */
+}
+
+.contact{
+    display: flex; /* éléments en colonne */
+    flex-direction: column; /* orientation verticale */
+    align-items: center; /* centre horizontalement */
+    gap: 10px; /* espace entre les éléments */
 }
 
 header img {
-    width: 120px;
-    height: 120px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 4px solid white;
-    margin-bottom: 15px;
+    display: block; /* supprime espaces inline */
+    width: 120px; /* largeur image */
+    height: 120px; /* hauteur image */
+    border-radius: 100%; /* forme ronde */
+    object-fit: cover; /* image recadrée propre */
+    border: 4px solid white; /* contour blanc */
+    margin-bottom: 15px; /* espace bas */
 }
 
 header h1 {
-    font-size: 36px;
-    margin-bottom: 5px;
+    font-size: 36px; /* taille titre */
+    margin-bottom: 5px; /* espace en bas */
+    font-family: "lato"; /* police Lato */
 }
 
 header h2 {
-    font-size: 20px;
-    font-weight: 300;
+    font-size: 20px; /* taille sous-titre */
+    font-weight: 300; /* texte léger */
 }
 
 header .contact {
-    margin-top: 20px;
+    margin-top: 20px; /* espace au-dessus */
 }
 
 header .contact p {
-    margin: 5px 0;
-    font-size: 15px;
+    margin: 5px 0; /* espace vertical */
+    font-size: 15px; /* taille du texte */
 }
 
 /* —— LAYOUT —— */
 .container {
-    display: flex;
-    max-width: var(--max-width);
-    margin: auto;
-    padding: 40px 20px;
+    display: flex; /* met aside + main côte à côte */
+    padding-top: 40px; /* espace interne en haut */
+    padding-bottom: 40px; /* espace interne en bas */
+    max-width: var(--max-width); /* appelle de la varible --max-width */
+    margin: auto; /* centrer */
+}
+
+a {
+    display: block; /* rend le lien en block */
+}
+
+.email-link {
+    color: var(--color-light); /* appelle de la varible --color-light */
+    text-decoration: none; /* retire soulignement */
 }
 
 /* —— COLONNE GAUCHE —— */
 aside {
-    width: 30%;
-    padding-right: 30px;
-    border-right: 2px solid #ddd;
+    width: 30%; /* largeur 30% */
+    padding: 40px; /* espace interne */
+    background-color: rgb(233, 233, 233); /* fond gris clair */
+    margin-right: 20px; /* espace à droite */
 }
 
 aside section {
-    margin-bottom: 35px;
+    margin-bottom: 35px; /* espace entre sections */
 }
 
 aside h3 {
-    color: var(--color-main);
-    margin-bottom: 10px;
-    font-size: 20px;
+    color: var(--color-main); /* appelle de la varible --color-main */
+    margin-bottom: 10px; /* espace bas */
+    font-size: 20px; /* taille du titre */
 }
 
 aside ul li {
-    margin: 6px 0;
+    margin: 6px 0; /* espace entre éléments */
+}
+
+.stars{
+    list-style: none; /* enlève les puces */
+}
+
+.paragraphe{
+    text-align: start; /* aligne le texte à gauche */
+    color: var(--color-light); /* appelle de la varible --color-light */
+    display: flex; /* éléments en ligne */
+    gap: 10px; /* espace entre éléments */
 }
 
 .stars span {
-    float: right;
-    color: var(--color-main);
-    font-weight: bold;
+    float: right; /* aligne à droite */
+    color: var(--color-main); /* appelle de la varible --color-main */
+    font-weight: bold; /* texte en gras */
 }
 
 /* —— COLONNE DROITE —— */
 main {
-    width: 70%;
-    padding-left: 30px;
+    width: 70%; /* colonne droite plus large */
 }
 
 main h3 {
-    color: var(--color-main);
-    margin-bottom: 15px;
-    border-bottom: 2px solid var(--color-main);
-    display: inline-block;
-    padding-bottom: 3px;
+    color: var(--color-main); /* appelle de la varible --color-main */
+    margin-bottom: 15px; /* espace bas */
+    display: inline-block; /* permet bordure / padding */
+    padding-bottom: 3px; /* petit padding bas */
 }
 
 main p {
-    margin-bottom: 20px;
-    line-height: 1.6;
+    margin-bottom: 20px; /* espace bas */
+    line-height: 1.6; /* hauteur de ligne */
 }
 
 .item {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 18px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid #ddd;
+    display: flex; /* alignement horizontal */
+    justify-content: space-between; /* espace entre blocs */
+    margin-bottom: 18px; /* espace bas */
+    padding-bottom: 12px; /* espace interne bas */
+    border-bottom: 1px solid #ddd; /* ligne grise bas */
 }
 
 .item div strong {
-    font-size: 16px;
+    font-size: 16px; /* taille du texte important */
 }
 
 /* —— FOOTER —— */
 footer {
-    background: var(--color-main);
-    color: white;
-    text-align: center;
-    padding: 20px 10px;
-    margin-top: 40px;
+    background: var(--color-main); /* appelle de la varible --color-main */
+    color: white; /* texte blanc */
+    text-align: center; /* centre le texte */
+    padding: 20px 10px; /* espace interne */
 }
 
-footer .socials i {
-    margin: 0 10px;
-    font-size: 22px;
-    cursor: pointer;
+footer .div socials i{
+    color: white; /* couleur icône */
+    margin: 0 10px; /* espace horizontal */
+    font-size: 22px; /* taille icône */
+    cursor: pointer; /* curseur en main */
+}
+
+.text-blue {
+    color: var(--color-main); /* appelle de la varible --color-main */
+}
+
+/* class (.)  id (#) */
+
+.contact-content{
+    display: flex; /* disposition horizontale */
+    gap: 20px; /* espace entre éléments */
+}
+
+.list{
+    list-style-type: square; /* styles carrées */
+    color: var(--color-text); /* couleur du texte */
+}
+
+li::marker{
+    color: var(--color-main); /* couleur des styles */
+    font-size: 20px; /* taille des styles */
 }

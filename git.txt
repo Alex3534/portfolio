@@ -1,0 +1,8 @@
+feature : nouvel fonctionnalite // feature/style
+                                // feature/html
+
+develop : integration 
+
+release : tests finaux, corrections -------> branche hotfix : resolution erreur 
+
+main : code stable 
